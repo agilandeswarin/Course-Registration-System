@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrolled Students | CourseHub</title>
+    <script type="text/javascript" src="myScript.js"></script>
+    <style>
+        :root {
+            --navy: #172033;
+            --blue: #3157d5;
+            --blue-dark: #2444af;
+            --surface: #ffffff;
+            --muted: #68738a;
+            --border: #e5e9f2;
+            --background: #f4f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--navy);
+            background:
+                radial-gradient(circle at top right, rgba(49, 87, 213, 0.10), transparent 28rem),
+                var(--background);
+        }
+
+        .topbar {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 8px 20px rgba(49, 87, 213, 0.24);
+        }
+
+        .page-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        main {
+            width: min(1120px, calc(100% - 48px));
+            margin: 48px auto 32px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 44px);
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            margin: 10px 0 28px;
+            color: var(--muted);
+        }
+
+        .table-card {
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 16px 40px rgba(23, 32, 51, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 18px 24px;
+            text-align: left;
+        }
+
+        th {
+            color: #4d5870;
+            background: #f8f9fc;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        td {
+            border-bottom: 1px solid #edf0f6;
+            font-size: 15px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr:hover {
+            background: #fafbff;
+        }
+
+        .empty-row td {
+            height: 180px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+        }
+
+        .button {
+            min-width: 116px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--navy);
+            background: var(--surface);
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            border-color: #bdc7df;
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            border-color: var(--blue);
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 8px 18px rgba(49, 87, 213, 0.18);
+        }
+
+        .button-primary:hover {
+            border-color: var(--blue-dark);
+            background: var(--blue-dark);
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                height: 64px;
+                padding: 0 20px;
+            }
+
+            main {
+                width: calc(100% - 32px);
+                margin-top: 32px;
+            }
+
+            .table-card {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 560px;
+            }
+
+            th, td {
+                padding: 15px 18px;
+            }
+
+            .page-link {
+                display: none;
+            }
+        }
+    </style>
+        <link rel="stylesheet" href="professional.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="CourseHub home">
+            <span class="brand-mark">C</span>
+            <span>CourseHub</span>
+        </a>
+        <a class="page-link" href="index.html">Dashboard</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Student Directory</p>
+        <h1>Enrolled Students</h1>
+        <p class="subtitle">View every student registered for a course.</p>
+
+        <div class="table-toolbar">
+            <span class="table-count" id="studentCount">Loading students...</span>
+            <input class="table-search" id="studentSearch" type="search" placeholder="Search students..." aria-label="Search students">
+        </div>
+
+        <section class="table-card" aria-label="Enrolled students">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email ID</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody id="enrolledTableBody">
+                    <tr class="empty-row"><td colspan="3">Loading enrolled students...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <nav class="page-actions" aria-label="Page navigation">
+            <a class="button" href="available.html"><span aria-hidden="true">&#8592;</span> Back</a>
+            <a class="button button-primary" href="index.html">Next <span aria-hidden="true">&#8594;</span></a>
+        </nav>
+    </main>
+
+    <script type="text/javascript">
+        window.onload = function () {
+            showEnrolledCourses();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+:root {
+    --navy: #111827;
+    --blue: #3157d5;
+    --blue-dark: #2444af;
+    --surface: #ffffff;
+    --muted: #697386;
+    --border: #e7eaf0;
+    --background: #f5f7fb;
+}
+
+body {
+    background:
+        linear-gradient(145deg, rgba(49, 87, 213, 0.055), transparent 32rem),
+        var(--background) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+    height: 68px !important;
+    box-shadow: 0 1px 0 rgba(17, 24, 39, 0.03);
+}
+
+.brand-mark {
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #4169e1, #294bb5) !important;
+    box-shadow: 0 8px 18px rgba(49, 87, 213, 0.22) !important;
+}
+
+main {
+    animation: page-enter 350ms ease-out both;
+}
+
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.10);
+}
+
+.subtitle {
+    line-height: 1.7;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px !important;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), #7c93e8);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+}
+
+.card:hover::after {
+    transform: scaleX(1);
+}
+
+.card-icon,
+form,
+.table-card,
+.button {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+form,
+.table-card {
+    border-radius: 14px !important;
+    box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08) !important;
+}
+
+input,
+select {
+    border-radius: 8px !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.submit-button {
+    border-radius: 8px !important;
+    box-shadow: 0 10px 20px rgba(49, 87, 213, 0.16);
+}
+
+.table-card {
+    overflow: hidden;
+}
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 14px;
+}
+
+.table-count {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.table-search {
+    width: 280px;
+    height: 42px;
+    padding: 0 14px 0 38px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--navy);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23697386' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 13px center / 16px no-repeat,
+        #fff;
+    font: inherit;
+    outline: none;
+}
+
+.table-search:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.10);
+}
+
+.table-card th {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background: #fafbfc;
+}
+
+.table-card td {
+    height: 64px;
+}
+
+.table-card tbody tr {
+    transition: background 160ms ease;
+}
+
+.status-badge,
+.course-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-badge {
+    color: #1b7a42;
+    background: #eaf8ef;
+}
+
+.status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #35a867;
+}
+
+.course-badge {
+    color: #3157d5;
+    background: #edf1ff;
+}
+
+.button {
+    border-radius: 8px !important;
+}
+
+.button-primary {
+    box-shadow: 0 8px 16px rgba(49, 87, 213, 0.14);
+}
+
+@media (max-width: 640px) {
+    .table-toolbar { align-items: stretch; flex-direction: column; }
+    .table-search { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main { animation: none; }
+    .card, .button { transition: none; }
+}

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register a Course | CourseHub</title>
+    <style>
+        :root {
+            --navy: #172033;
+            --blue: #3157d5;
+            --blue-dark: #2444af;
+            --surface: #ffffff;
+            --muted: #68738a;
+            --border: #e5e9f2;
+            --background: #f4f6fb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--navy);
+            background:
+                radial-gradient(circle at top right, rgba(49, 87, 213, 0.10), transparent 28rem),
+                var(--background);
+        }
+
+        .topbar {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 8px 20px rgba(49, 87, 213, 0.24);
+        }
+
+        .page-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        main {
+            width: min(760px, calc(100% - 32px));
+            margin: 48px auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 44px);
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            margin: 10px 0 28px;
+            color: var(--muted);
+        }
+
+        form {
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 0 16px 40px rgba(23, 32, 51, 0.08);
+        }
+
+        .field { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        input, select {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #dbe1ee;
+            border-radius: 10px;
+            color: var(--navy);
+            background: #fff;
+            font: inherit;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.12);
+        }
+
+        .submit-button {
+            width: 100%;
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 8px 18px rgba(49, 87, 213, 0.18);
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .submit-button:hover { background: var(--blue-dark); }
+
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+        }
+
+        .button {
+            min-width: 116px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--navy);
+            background: var(--surface);
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .button-primary {
+            border-color: var(--blue);
+            color: #fff;
+            background: var(--blue);
+        }
+
+        @media (max-width: 640px) {
+            .topbar { height: 64px; padding: 0 20px; }
+            main { margin-top: 32px; }
+            form { padding: 24px 20px; }
+            .page-link { display: none; }
+        }
+    </style>
+        <link rel="stylesheet" href="professional.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="CourseHub home">
+            <span class="brand-mark">C</span>
+            <span>CourseHub</span>
+        </a>
+        <a class="page-link" href="index.html">Dashboard</a>
+    </header>
+
+    <main>
+        <p class="eyebrow">Student Enrollment</p>
+        <h1>Register a Course</h1>
+        <p class="subtitle">Complete the student information to create an enrollment.</p>
+
+        <form action="http://localhost:8080/courses/register" method="POST">
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" name="name" placeholder="Enter student name" required>
+            </div>
+
+            <div class="field">
+                <label for="emailId">Email address</label>
+                <input id="emailId" type="email" name="emailId" placeholder="student@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="courseName">Course</label>
+                <select id="courseName" name="courseName" required>
+                    <option value="">Select a course</option>
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                    <option value="C++">C++</option>
+                    <option value="SpringBoot">Spring Boot</option>
+                </select>
+            </div>
+
+            <button class="submit-button" type="submit">Submit Registration</button>
+        </form>
+
+        <nav class="page-actions" aria-label="Page navigation">
+            <a class="button" href="index.html"><span aria-hidden="true">&#8592;</span> Back</a>
+            <a class="button button-primary" href="available.html">Next <span aria-hidden="true">&#8594;</span></a>
+        </nav>
+    </main>
+</body>
+</html>
